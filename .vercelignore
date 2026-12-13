@@ -1,0 +1,4 @@
+# The Stario source of the landing page is not part of the Vercel deploy;
+# its exported files live in public/about/.
+site/
+.github/
