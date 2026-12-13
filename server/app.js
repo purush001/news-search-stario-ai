@@ -107,21 +107,37 @@ export function createApi(overrides = {}) {
     return sessions.get(parseCookies(req.headers.cookie)[COOKIE_NAME]);
   }
 
+  // A key the visitor saved wins; otherwise the server's own key from the environment, if any.
+  const openaiKeyFor = (session) => session?.openaiKey || config.openaiApiKey;
+  const serpapiKeyFor = (session) => session?.serpapiKey || config.serpapiApiKey;
+  const serverKeys = Boolean(config.openaiApiKey && config.serpapiApiKey);
+
   function requireKeys(session, { serp = false } = {}) {
-    if (!session?.openaiKey || (serp && !session.serpapiKey)) {
+    const openaiKey = openaiKeyFor(session);
+    const serpapiKey = serpapiKeyFor(session);
+    if (!openaiKey || (serp && !serpapiKey)) {
       throw new AppError('keys_missing', serp ? 'Save both API keys before searching.' : 'Save your OpenAI key before drafting.');
     }
     return {
       config,
-      openai: createOpenAIClient(config, session.openaiKey),
-      serp: session.serpapiKey ? createSerpClient(config, session.serpapiKey) : null,
+      openai: createOpenAIClient(config, openaiKey),
+      serp: serpapiKey ? createSerpClient(config, serpapiKey) : null,
     };
+  }
+
+  /** The visitor's session; with server keys, a new one is made (research results live in it). */
+  function sessionFor(req) {
+    const session = currentSession(req);
+    if (session || !serverKeys) return { session, headers: {} };
+    const created = sessions.create();
+    return { session: created, headers: { 'set-cookie': sessionCookie(created.id, { secure: config.secureCookies }) } };
   }
 
   function sessionStatus(session) {
     return {
-      hasOpenAI: Boolean(session?.openaiKey),
-      hasSerpapi: Boolean(session?.serpapiKey),
+      hasOpenAI: Boolean(openaiKeyFor(session)),
+      hasSerpapi: Boolean(serpapiKeyFor(session)),
+      serverKeys,
       model: config.model,
     };
   }
@@ -174,9 +190,9 @@ export function createApi(overrides = {}) {
       const body = await readJsonBody(req);
       if (!WINDOW_MODES.includes(body.mode)) throw bad('Choose a search window mode.');
       if (body.lastRunEnd != null && typeof body.lastRunEnd !== 'string') throw bad('lastRunEnd must be a string.');
-      const session = currentSession(req);
-      const ctx = requireKeys(session, { serp: true });
-      send(res, 200, await runResearch(ctx, session, { mode: body.mode, lastRunEnd: body.lastRunEnd }));
+      const ctx = requireKeys(currentSession(req), { serp: true });
+      const { session, headers } = sessionFor(req);
+      send(res, 200, await runResearch(ctx, session, { mode: body.mode, lastRunEnd: body.lastRunEnd }), headers);
     },
 
     'POST /api/research/widen': async (req, res) => {

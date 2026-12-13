@@ -41,7 +41,7 @@ test('invalid keys are rejected with stable codes and never echoed', async (t) =
   assert.ok(!r2.text.includes(badSerp));
 
   const status = await client.get('/api/session');
-  assert.deepEqual(status.json, { hasOpenAI: false, hasSerpapi: false, model: 'gpt-6.1-sol' });
+  assert.deepEqual(status.json, { hasOpenAI: false, hasSerpapi: false, serverKeys: false, model: 'gpt-6.1-sol' });
   assert.ok(!stack.logs.join('\n').includes(badOpenAI));
 });
 
@@ -63,9 +63,9 @@ test('session cookie is HttpOnly, SameSite=Strict, random, and the status never 
   assert.match(cookie, /Path=\//);
   assert.ok(!cookie.includes(OPENAI_KEY) && !cookie.includes(SERP_KEY));
   assert.ok(!r.text.includes(OPENAI_KEY) && !r.text.includes(SERP_KEY));
-  assert.deepEqual(r.json, { hasOpenAI: true, hasSerpapi: true, model: 'gpt-6.1-sol' });
+  assert.deepEqual(r.json, { hasOpenAI: true, hasSerpapi: true, serverKeys: false, model: 'gpt-6.1-sol' });
   const again = await client.get('/api/session');
-  assert.deepEqual(again.json, { hasOpenAI: true, hasSerpapi: true, model: 'gpt-6.1-sol' });
+  assert.deepEqual(again.json, { hasOpenAI: true, hasSerpapi: true, serverKeys: false, model: 'gpt-6.1-sol' });
   const other = stack.client();
   assert.equal((await other.get('/api/session')).json.hasOpenAI, false, 'a different browser has no keys');
 });

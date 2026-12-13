@@ -3,7 +3,7 @@ import { api, errorInfo } from '../api.js';
 import ErrorAlert from './ErrorAlert.jsx';
 
 /**
- * Masked key entry. Each key is sent once to the local server, verified with a free call and kept
+ * Masked key entry. Each key is sent once to the server, verified with a free call and kept
  * only in server memory. Typed values are cleared after a successful save and never stored here.
  */
 export default function KeyPanel({ session, onSaved, onForget, onClose }) {
@@ -63,7 +63,7 @@ export default function KeyPanel({ session, onSaved, onForget, onClose }) {
         ) : null}
       </div>
       <p className="muted">
-        Each key is sent once to this app’s local server, checked with a call that costs nothing, and held only in the
+        Each key is sent once to this app’s server, checked with a call that costs nothing, and held only in the
         server’s memory. It is never stored in the browser or returned to it.
       </p>
       <form onSubmit={save} autoComplete="off" className="stack">

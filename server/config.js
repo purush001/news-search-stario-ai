@@ -1,9 +1,15 @@
-/** Runtime configuration. Everything here is non-secret and can be overridden for tests. */
+/**
+ * Runtime configuration, overridable for tests. Everything here is non-secret except the two optional
+ * server keys: when OPENAI_API_KEY and SERPAPI_API_KEY are set (for example as Vercel environment
+ * variables), visitors use them and never enter keys.
+ */
 export function loadConfig(overrides = {}) {
   const env = process.env;
   const num = (v, d) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : d);
   return {
     model: env.OPENAI_MODEL || 'gpt-6.1-sol',
+    openaiApiKey: env.OPENAI_API_KEY?.trim() || null,
+    serpapiApiKey: env.SERPAPI_API_KEY?.trim() || null,
     openaiBaseUrl: env.OPENAI_BASE_URL || 'https://api.openai.com/v1',
     serpapiBaseUrl: env.SERPAPI_BASE_URL || 'https://serpapi.com',
     openaiTimeoutMs: num(env.OPENAI_TIMEOUT_MS, 120_000),

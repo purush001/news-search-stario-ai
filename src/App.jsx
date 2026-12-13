@@ -143,15 +143,17 @@ export default function App() {
               model: {session.model}
             </span>
           ) : null}
-          <button type="button" className="btn btn-small" onClick={() => (keysOpen ? setKeysOpen(false) : editKeys())} data-testid="toggle-keys">
-            {haveKeys ? 'Edit API keys' : 'Add API keys'}
-          </button>
+          {session?.serverKeys ? null : (
+            <button type="button" className="btn btn-small" onClick={() => (keysOpen ? setKeysOpen(false) : editKeys())} data-testid="toggle-keys">
+              {haveKeys ? 'Edit API keys' : 'Add API keys'}
+            </button>
+          )}
         </div>
       </header>
 
       <ErrorAlert error={error} onEditKeys={editKeys} onDismiss={() => setError(null)} />
 
-      {session && keysOpen ? (
+      {session && keysOpen && !session.serverKeys ? (
         <KeyPanel
           session={session}
           onSaved={(s) => {
@@ -217,7 +219,7 @@ export default function App() {
         </>
       ) : null}
 
-      <footer className="foot muted">Keys live only in this server’s memory. Drafts are suggestions: check every claim against its sources before posting.</footer>
+      <footer className="foot muted">{session?.serverKeys ? 'Searches use this site’s own API keys.' : 'Keys live only in this server’s memory.'} Drafts are suggestions: check every claim against its sources before posting.</footer>
     </div>
     </>
   );

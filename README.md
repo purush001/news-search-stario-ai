@@ -34,7 +34,11 @@ idea you can add `[mock:overlong]`, `[mock:weakhook]` or `[mock:delay=1500]` to 
 responses.
 
 Environment variables (all optional): `OPENAI_MODEL`, `OPENAI_BASE_URL`, `SERPAPI_BASE_URL`, `PORT` (`npm start`),
-`OPENAI_TIMEOUT_MS`, `SERPAPI_TIMEOUT_MS`. None of them holds a credential.
+`OPENAI_TIMEOUT_MS`, `SERPAPI_TIMEOUT_MS`.
+
+**Server keys.** Set `OPENAI_API_KEY` and `SERPAPI_API_KEY` (for example as Vercel environment variables) and the app
+uses them for every visitor: the key form disappears and anyone who can open the site searches and drafts on your
+account. A key a visitor saves still wins over the server's for that visitor. Without them, visitors enter their own keys.
 
 ## Vercel
 
