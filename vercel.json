@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "python3 -m pip install --quiet 'stario>=5.11,<6'",
+  "buildCommand": "python3 scripts/export.py dist/index.html",
+  "outputDirectory": "dist",
+  "cleanUrls": true
+}

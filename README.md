@@ -27,6 +27,11 @@ optional settings:
 Every push to `main` runs the tests, exports the page and publishes it to GitHub Pages
 (`.github/workflows/pages.yml`): https://purush001.github.io/news-search-stario-ai/
 
+## Vercel
+
+`vercel.json` installs Stario, runs `scripts/export.py` and serves `dist/` as a static site.
+Import the repository in Vercel with the default settings; no environment variables are needed.
+
 ## One static file
 
 ```bash
