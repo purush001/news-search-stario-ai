@@ -8,7 +8,7 @@ class Config:
     """Every setting, each read from the env var of the same name in capitals."""
 
     # Where the source lives. The page links to it from the header and "Where to go".
-    repo_url: str = "https://github.com/purush001/news-search-ai"
+    repo_url: str = "https://github.com/purush001/news-search-stario-ai"
     # Where the app itself runs, if it is deployed. Empty hides the "Open the app" link.
     app_url: str = ""
 
