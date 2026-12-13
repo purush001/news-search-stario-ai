@@ -22,6 +22,11 @@ optional settings:
 - `APP_URL`: the address of a deployed copy of the app. When set, "Where to go" gains an
   "Open the app" link.
 
+## Live page
+
+Every push to `main` runs the tests, exports the page and publishes it to GitHub Pages
+(`.github/workflows/pages.yml`): https://purush001.github.io/news-search-stario-ai/
+
 ## One static file
 
 ```bash
