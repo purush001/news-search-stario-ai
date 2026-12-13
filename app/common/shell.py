@@ -60,7 +60,7 @@ def header(repo_url: str) -> HtmlElement:
         {"class": "site-header"},
         h.Div(
             {"class": "header-inner"},
-            h.A({"class": "brand", "href": "/"}, logo(), h.Span("News Search AI")),
+            h.A({"class": "brand", "href": "./"}, logo(), h.Span("News Search AI")),
             h.Nav(
                 {"class": "site-nav", "aria-label": "Sections"},
                 [
